@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="theme-color" content="#09090f"/>
+<title>English Quest · 9 класс</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#09090f;--bg2:#0f0f1c;--card:#13131f;--card2:#1a1a2d;
+  --border:#1e1e38;--border2:#2a2a4a;
+  --p:#7c3aed;--p2:#a855f7;--p3:#c084fc;
+  --cyan:#06b6d4;--cyan2:#22d3ee;
+  --gold:#f59e0b;--gold2:#fbbf24;
+  --green:#10b981;--green2:#34d399;
+  --red:#ef4444;--red2:#f87171;
+  --text:#f0f0ff;--text2:#9090b8;--text3:#50507a;
+  --r:16px;--rs:10px;--rxs:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;overflow:hidden}
+body{
+  min-height:100%;width:100%;
+  background:var(--bg);
+  font-family:'Nunito',sans-serif;
+  color:var(--text);
+  overflow:hidden;
+}
+
+/* ── STARS BACKGROUND ── */
+.stars{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+}
+.stars::before,.stars::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%,rgba(255,255,255,.35) 0%,transparent 100%),
+    radial-gradient(1px 1px at 25% 70%,rgba(255,255,255,.25) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 50% 30%,rgba(200,180,255,.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 70% 80%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 85% 20%,rgba(255,255,255,.25) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 40% 55%,rgba(180,220,255,.35) 0%,transparent 100%),
+    radial-gradient(1px 1px at 60% 10%,rgba(255,255,255,.2) 0%,transparent 100%),
+    radial-gradient(1px 1px at 90% 60%,rgba(200,180,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 15% 90%,rgba(255,255,255,.2) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 75% 45%,rgba(255,255,255,.3) 0%,transparent 100%);
+}
+.stars::after{
+  background-image:
+    radial-gradient(1px 1px at 5% 40%,rgba(255,255,255,.2) 0%,transparent 100%),
+    radial-gradient(1px 1px at 35% 85%,rgba(200,180,255,.25) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 55% 60%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 80% 35%,rgba(180,220,255,.2) 0%,transparent 100%),
+    radial-gradient(1px 1px at 95% 75%,rgba(255,255,255,.25) 0%,transparent 100%),
+    radial-gradient(1px 1px at 20% 5%,rgba(255,255,255,.15) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 65% 95%,rgba(200,180,255,.2) 0%,transparent 100%);
+  animation:twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle{0%{opacity:.6}100%{opacity:1}}
+
+.glow-orb{
+  position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(80px);
+}
+.orb1{width:300px;height:300px;background:rgba(124,58,237,.12);top:-100px;left:-80px;}
+.orb2{width:250px;height:250px;background:rgba(6,182,212,.08);bottom:-80px;right:-60px;}
+
+/* ── APP SHELL ── */
+#app{
+  position:fixed;inset:0;
+  max-width:480px;margin:0 auto;
+  display:flex;flex-direction:column;
+  z-index:1;overflow:hidden;
+}
+
+/* ── SCREEN TRANSITIONS ── */
+.screen{
+  display:none;position:absolute;inset:0;
+  flex-direction:column;
+  padding:24px 20px 32px;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .3s ease,transform .3s ease;
+}
+.screen.active{display:flex;opacity:1;transform:translateY(0)}
+.screen::-webkit-scrollbar{width:2px}
+.screen::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+
+/* ══════════════════════════════════
+   HOME SCREEN
+══════════════════════════════════ */
+#s-home{align-items:center;justify-content:flex-start;padding-top:52px;gap:0}
+
+.logo-box{
+  width:88px;height:88px;border-radius:26px;
+  background:linear-gradient(135deg,var(--p) 0%,var(--p2) 60%,var(--cyan) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:44px;margin-bottom:20px;
+  box-shadow:0 0 0 1px rgba(168,85,247,.3),0 8px 40px rgba(124,58,237,.4);
+  animation:logoPulse 3s ease-in-out infinite;
+}
+@keyframes logoPulse{
+  0%,100%{box-shadow:0 0 0 1px rgba(168,85,247,.3),0 8px 40px rgba(124,58,237,.4)}
+  50%{box-shadow:0 0 0 1px rgba(168,85,247,.5),0 8px 60px rgba(124,58,237,.6)}
+}
+.logo-title{
+  font-size:34px;font-weight:900;letter-spacing:-.5px;
+  background:linear-gradient(90deg,#fff 0%,var(--p3) 60%,var(--cyan2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:6px;
+}
+.logo-sub{
+  font-size:13px;color:var(--text2);margin-bottom:32px;
+  letter-spacing:.5px;font-weight:600;
+}
+.name-input{
+  width:100%;padding:15px 20px;
+  background:var(--card2);border:1.5px solid var(--border2);
+  border-radius:var(--r);color:var(--text);
+  font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;
+  text-align:center;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+  margin-bottom:20px;
+}
+.name-input:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(124,58,237,.15)}
+.name-input::placeholder{color:var(--text3);font-weight:400}
+
+.section-label{
+  align-self:flex-start;font-size:11px;font-weight:800;
+  letter-spacing:1px;color:var(--text3);
+  text-transform:uppercase;margin-bottom:12px;
+}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-bottom:28px}
+.mc{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--r);padding:14px 12px 12px;
+  cursor:pointer;transition:all .2s;user-select:none;
+  position:relative;overflow:hidden;
+}
+.mc::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(124,58,237,.08),transparent);
+  opacity:0;transition:opacity .2s;
+}
+.mc:active{transform:scale(.96)}
+.mc.sel{border-color:var(--p);background:rgba(124,58,237,.12)}
+.mc.sel::before{opacity:1}
+.mc .ico{font-size:26px;margin-bottom:8px;display:block}
+.mc .nm{font-size:13px;font-weight:800;color:var(--text);margin-bottom:3px}
+.mc .ds{font-size:11px;color:var(--text2);line-height:1.4}
+.mc.sel .nm{color:var(--p3)}
+.mc-check{
+  position:absolute;top:8px;right:8px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--p);display:none;
+  align-items:center;justify-content:center;
+  font-size:10px;color:#fff;font-weight:800;
+}
+.mc.sel .mc-check{display:flex}
+
+.start-btn{
+  width:100%;padding:17px;border:none;
+  background:linear-gradient(135deg,var(--p),var(--p2),var(--cyan));
+  background-size:200% 200%;
+  border-radius:var(--r);color:#fff;
+  font-family:'Nunito',sans-serif;font-size:17px;font-weight:800;
+  cursor:pointer;letter-spacing:.3px;
+  box-shadow:0 4px 24px rgba(124,58,237,.45);
+  transition:all .2s;animation:btnShine 3s ease infinite;
+}
+@keyframes btnShine{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.start-btn:active{transform:scale(.97);box-shadow:0 2px 12px rgba(124,58,237,.3)}
+
+/* ══════════════════════════════════
+   ROUND INTRO
+══════════════════════════════════ */
+#s-intro{align-items:center;justify-content:center;text-align:center}
+.ri-chip{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;
+  color:var(--text3);margin-bottom:20px;
+  padding:6px 16px;border:1px solid var(--border2);border-radius:99px;
+}
+.ri-icon{font-size:70px;margin-bottom:16px;animation:iconBounce .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes iconBounce{from{transform:scale(0) rotate(-15deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.ri-title{font-size:28px;font-weight:900;color:var(--text);margin-bottom:8px;letter-spacing:-.3px}
+.ri-desc{font-size:14px;color:var(--text2);line-height:1.65;margin-bottom:24px;max-width:320px}
+.ri-rules{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:var(--r);padding:16px 20px;width:100%;
+  margin-bottom:28px;text-align:left;
+}
+.rule{
+  font-size:13px;color:var(--text2);padding:5px 0;
+  padding-left:22px;position:relative;line-height:1.5;
+}
+.rule::before{content:"→";position:absolute;left:0;color:var(--p2);font-weight:700}
+.go-btn{
+  width:100%;padding:16px;border:none;
+  background:linear-gradient(135deg,var(--p),var(--p2));
+  border-radius:var(--r);color:#fff;
+  font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;
+  cursor:pointer;box-shadow:0 4px 20px rgba(124,58,237,.35);
+  transition:all .2s;
+}
+.go-btn:active{transform:scale(.97)}
+
+/* ══════════════════════════════════
+   HUD (Question screen top)
+══════════════════════════════════ */
+.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px}
+.hud-left{display:flex;gap:8px;align-items:center;min-width:0;flex:1}
+.hpill{
+  font-size:12px;font-weight:700;padding:5px 12px;
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:99px;color:var(--text2);white-space:nowrap;
+}
+.hpill b{color:var(--text)}
+.score-pill{
+  display:flex;align-items:center;gap:5px;
+  font-size:13px;font-weight:800;padding:5px 14px;
+  background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);
+  border-radius:99px;color:var(--gold);white-space:nowrap;
+}
+.lives{display:flex;gap:3px}
+.lheart{font-size:17px;transition:all .3s;line-height:1}
+.lheart.dead{filter:grayscale(1) brightness(.4)}
+
+/* ── PROGRESS ── */
+.prog-wrap{margin-bottom:12px}
+.prog-meta{display:flex;justify-content:space-between;margin-bottom:5px}
+.prog-meta span{font-family:'Space Mono',monospace;font-size:11px;color:var(--text3)}
+.prog-track{height:5px;background:var(--card2);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--p2),var(--cyan));transition:width .5s ease}
+
+/* ── TIMER ── */
+.timer-wrap{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.timer-track{flex:1;height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.timer-fill{height:100%;border-radius:99px;background:var(--green);transition:width 1s linear,background .4s}
+.timer-num{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;min-width:26px;text-align:right;color:var(--text);transition:color .3s}
+
+/* ── STREAK ── */
+.streak-bar{
+  display:none;padding:8px 14px;margin-bottom:10px;
+  background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);
+  border-radius:var(--rs);text-align:center;
+  font-size:13px;font-weight:800;color:var(--gold);
+  animation:fadeSlideDown .3s ease both;
+}
+@keyframes fadeSlideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── QUESTION CARD ── */
+.qcard{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:var(--r);padding:18px 18px 16px;margin-bottom:12px;
+  transition:all .25s;
+}
+.qcard.shake{animation:shake .4s ease}
+.qcard.flash-correct{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.3)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.qtag{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--p3);text-transform:uppercase}
+.qbadge{
+  font-size:11px;font-weight:700;padding:4px 10px;
+  background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);
+  border-radius:99px;color:var(--gold);
+}
+.qtext{font-size:16px;font-weight:700;color:var(--text);line-height:1.6}
+.qhint{
+  margin-top:12px;padding-top:12px;
+  border-top:1px solid var(--border);
+  font-size:13px;color:var(--cyan2);font-style:italic;line-height:1.5;
+}
+
+/* ── OPTIONS ── */
+.opts{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.opt{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 16px;cursor:pointer;
+  background:var(--card2);border:1.5px solid var(--border);
+  border-radius:var(--rs);
+  font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;
+  color:var(--text);text-align:left;
+  transition:all .15s;position:relative;overflow:hidden;
+}
+.opt::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(124,58,237,.08),transparent);
+  opacity:0;transition:opacity .15s;
+}
+.opt:not(:disabled):active{transform:scale(.98)}
+.opt:not(:disabled):hover::before{opacity:1}
+.opt:not(:disabled):hover{border-color:var(--border2)}
+.opt-letter{
+  min-width:28px;height:28px;border-radius:8px;
+  background:var(--border2);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;
+  font-family:'Space Mono',monospace;color:var(--text2);
+  transition:all .2s;
+}
+.opt:not(:disabled):hover .opt-letter,.opt:not(:disabled):focus .opt-letter{background:var(--p);color:#fff}
+.opt.correct{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.5)}
+.opt.correct .opt-letter{background:var(--green);color:#fff}
+.opt.wrong{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.4)}
+.opt.wrong .opt-letter{background:var(--red);color:#fff}
+.opt:disabled{cursor:default;opacity:.85}
+
+/* ── TYPE MODE ── */
+.type-section{display:none;margin-bottom:12px}
+.type-label{font-size:12px;font-weight:700;color:var(--text3);letter-spacing:.5px;margin-bottom:8px;text-transform:uppercase}
+.type-input{
+  width:100%;padding:14px 18px;
+  background:var(--card2);border:1.5px solid var(--border2);
+  border-radius:var(--rs);
+  color:var(--text);font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;
+  outline:none;margin-bottom:10px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.type-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(6,182,212,.12)}
+.type-input::placeholder{color:var(--text3);font-weight:400}
+.type-input.correct{border-color:var(--green);box-shadow:0 0 0 3px rgba(16,185,129,.12)}
+.type-input.wrong{border-color:var(--red);box-shadow:0 0 0 3px rgba(239,68,68,.1)}
+.check-btn{
+  width:100%;padding:13px;border:none;
+  background:linear-gradient(135deg,var(--cyan),var(--p2));
+  border-radius:var(--rs);color:#fff;
+  font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;
+  cursor:pointer;transition:all .2s;
+}
+.check-btn:active{transform:scale(.98)}
+
+/* ── FEEDBACK ── */
+.feedback{
+  display:none;padding:13px 16px;
+  border-radius:var(--rs);margin-bottom:12px;
+  font-size:14px;font-weight:700;line-height:1.5;
+  animation:fadeSlideDown .25s ease both;
+}
+.feedback.good{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:var(--green2)}
+.feedback.bad{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:var(--red2)}
+.feedback.neutral{background:var(--card2);border:1px solid var(--border2);color:var(--text2)}
+.feedback .expl{font-size:13px;font-weight:400;margin-top:5px;color:var(--text2);line-height:1.55}
+
+.nxt-btn{
+  display:none;width:100%;padding:14px;
+  background:var(--card2);border:1.5px solid var(--border2);
+  border-radius:var(--r);
+  color:var(--text);font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;
+  cursor:pointer;transition:all .2s;margin-bottom:4px;
+}
+.nxt-btn:active{transform:scale(.98)}
+.nxt-btn:hover{border-color:var(--p);color:var(--p3)}
+
+/* ── PARTICLES ── */
+.particle{
+  position:fixed;pointer-events:none;z-index:999;
+  font-size:20px;animation:particleFly .8s ease forwards;
+}
+@keyframes particleFly{
+  0%{opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.5)}
+}
+
+/* ══════════════════════════════════
+   MILESTONE
+══════════════════════════════════ */
+#s-ms{align-items:center;justify-content:center;text-align:center}
+.ms-icon{font-size:80px;margin-bottom:18px;animation:iconBounce .6s cubic-bezier(.34,1.56,.64,1) both}
+.ms-title{font-size:26px;font-weight:900;margin-bottom:8px;color:var(--text)}
+.ms-sub{font-size:14px;color:var(--text2);margin-bottom:26px;line-height:1.65;max-width:300px}
+.ms-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-bottom:30px}
+.ms-stat{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:var(--rs);padding:14px 8px;
+}
+.ms-n{font-size:24px;font-weight:900;color:var(--text)}
+.ms-l{font-size:10px;color:var(--text3);margin-top:4px;font-family:'Space Mono',monospace;letter-spacing:.5px}
+.ms-pts .ms-n{color:var(--gold)}
+.ms-acc .ms-n{color:var(--cyan2)}
+.ms-str .ms-n{color:var(--p3)}
+
+/* ══════════════════════════════════
+   FINAL SCREEN
+══════════════════════════════════ */
+#s-final{align-items:center;padding-top:36px}
+.final-medal{font-size:84px;margin-bottom:18px;animation:iconBounce .7s cubic-bezier(.34,1.56,.64,1) .1s both}
+.grade-circle{
+  width:96px;height:96px;border-radius:50%;margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:38px;font-weight:900;font-family:'Space Mono',monospace;
+  border:3px solid;
+}
+.gA{color:var(--green);border-color:var(--green);background:rgba(16,185,129,.1);box-shadow:0 0 24px rgba(16,185,129,.2)}
+.gB{color:var(--cyan2);border-color:var(--cyan);background:rgba(6,182,212,.1);box-shadow:0 0 24px rgba(6,182,212,.2)}
+.gC{color:var(--gold);border-color:var(--gold);background:rgba(245,158,11,.1);box-shadow:0 0 24px rgba(245,158,11,.2)}
+.gD{color:var(--red2);border-color:var(--red);background:rgba(239,68,68,.08);box-shadow:0 0 24px rgba(239,68,68,.15)}
+.final-name{font-size:24px;font-weight:900;margin-bottom:6px}
+.final-msg{font-size:14px;color:var(--text2);margin-bottom:24px;line-height:1.6;text-align:center;max-width:320px}
+.bd{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:var(--r);padding:16px;width:100%;margin-bottom:20px;
+}
+.bd-row{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:13px;padding:7px 0;
+  border-bottom:1px solid var(--border);color:var(--text2);
+}
+.bd-row:last-child{border:none;font-size:15px;font-weight:900;color:var(--text);padding-top:10px;margin-top:2px}
+.bd-row .bv{color:var(--text);font-weight:800}
+.bd-row:last-child .bv{color:var(--gold)}
+.wrong-section{width:100%;margin-bottom:20px}
+.ws-title{
+  font-size:12px;font-weight:800;color:var(--text3);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;
+}
+.wi{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:var(--rs);padding:12px 14px;margin-bottom:8px;
+}
+.wi-q{font-size:13px;font-weight:700;color:var(--text);margin-bottom:5px;line-height:1.4}
+.wi-y{font-size:12px;color:var(--red2);margin-bottom:2px}
+.wi-r{font-size:12px;color:var(--green2);font-weight:700}
+.final-replay{
+  width:100%;padding:16px;border:none;
+  background:linear-gradient(135deg,var(--p),var(--p2),var(--cyan));
+  background-size:200% 200%;
+  border-radius:var(--r);color:#fff;
+  font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;
+  cursor:pointer;box-shadow:0 4px 24px rgba(124,58,237,.4);
+  transition:all .2s;margin-bottom:32px;
+  animation:btnShine 3s ease infinite;
+}
+.final-replay:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<div class="glow-orb orb1" aria-hidden="true"></div>
+<div class="glow-orb orb2" aria-hidden="true"></div>
+
+<div id="app">
+
+<!-- ════ HOME ════ -->
+<div class="screen active" id="s-home">
+  <div class="logo-box" aria-hidden="true">🎯</div>
+  <div class="logo-title">English Quest</div>
+  <div class="logo-sub">ФИНАЛЬНЫЙ УРОК · 9 КЛАСС · 24 ВОПРОСА</div>
+  <input class="name-input" id="pname" type="text" placeholder="Введи своё имя..." maxlength="20" autocomplete="off"/>
+  <span class="section-label">Режим игры</span>
+  <div class="mode-grid">
+    <div class="mc sel" id="mc-classic" onclick="selMode('classic')">
+      <div class="mc-check">✓</div>
+      <span class="ico">🏆</span>
+      <div class="nm">Classic</div>
+      <div class="ds">3 жизни · выбор из 4</div>
+    </div>
+    <div class="mc" id="mc-speed" onclick="selMode('speed')">
+      <div class="mc-check">✓</div>
+      <span class="ico">⚡</span>
+      <div class="nm">Speed</div>
+      <div class="ds">10 секунд · без права на ошибку</div>
+    </div>
+    <div class="mc" id="mc-type" onclick="selMode('type')">
+      <div class="mc-check">✓</div>
+      <span class="ico">⌨️</span>
+      <div class="nm">Type It</div>
+      <div class="ds">Вводишь ответ сам · максимум</div>
+    </div>
+    <div class="mc" id="mc-exam" onclick="selMode('exam')">
+      <div class="mc-check">✓</div>
+      <span class="ico">📋</span>
+      <div class="nm">Exam</div>
+      <div class="ds">Без таймера · без подсказок</div>
+    </div>
+  </div>
+  <button class="start-btn" onclick="startGame()">Начать игру 🚀</button>
+</div>
+
+<!-- ════ ROUND INTRO ════ -->
+<div class="screen" id="s-intro">
+  <div class="ri-chip" id="ri-chip"></div>
+  <div class="ri-icon" id="ri-icon" aria-hidden="true"></div>
+  <div class="ri-title" id="ri-title"></div>
+  <div class="ri-desc" id="ri-desc"></div>
+  <div class="ri-rules" id="ri-rules"></div>
+  <button class="go-btn" onclick="startRound()">Поехали! →</button>
+</div>
+
+<!-- ════ QUESTION ════ -->
+<div class="screen" id="s-q">
+  <div class="hud">
+    <div class="hud-left">
+      <span class="hpill" id="h-round"></span>
+    </div>
+    <div class="score-pill">⭐ <span id="h-score">0</span></div>
+    <div class="lives" id="h-lives"></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-meta"><span id="p-cur"></span><span id="p-tot"></span></div>
+    <div class="prog-track"><div class="prog-fill" id="p-fill" style="width:0"></div></div>
+  </div>
+  <div class="timer-wrap" id="t-wrap">
+    <div class="timer-track"><div class="timer-fill" id="t-fill"></div></div>
+    <div class="timer-num" id="t-num">15</div>
+  </div>
+  <div class="streak-bar" id="streak-bar"></div>
+  <div class="qcard" id="qcard">
+    <div class="qtop">
+      <span class="qtag" id="q-tag"></span>
+      <span class="qbadge" id="q-pts"></span>
+    </div>
+    <div class="qtext" id="q-text"></div>
+    <div class="qhint" id="q-hint" style="display:none"></div>
+  </div>
+  <div class="opts" id="opts"></div>
+  <div class="type-section" id="type-sec">
+    <div class="type-label" id="type-lbl"></div>
+    <input class="type-input" id="type-in" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"/>
+    <button class="check-btn" onclick="submitType()">Проверить ✓</button>
+  </div>
+  <div class="feedback" id="fb"></div>
+  <button class="nxt-btn" id="nxt" onclick="nextQ()"></button>
+</div>
+
+<!-- ════ MILESTONE ════ -->
+<div class="screen" id="s-ms">
+  <div class="ms-icon" id="ms-ico" aria-hidden="true"></div>
+  <div class="ms-title" id="ms-title"></div>
+  <div class="ms-sub" id="ms-sub"></div>
+  <div class="ms-stats">
+    <div class="ms-stat ms-pts"><div class="ms-n" id="ms-score"></div><div class="ms-l">ОЧКОВ</div></div>
+    <div class="ms-stat ms-acc"><div class="ms-n" id="ms-acc"></div><div class="ms-l">ТОЧНОСТЬ</div></div>
+    <div class="ms-stat ms-str"><div class="ms-n" id="ms-str"></div><div class="ms-l">СЕРИЯ</div></div>
+  </div>
+  <button class="go-btn" id="ms-btn" onclick="continueGame()"></button>
+</div>
+
+<!-- ════ FINAL ════ -->
+<div class="screen" id="s-final">
+  <div class="final-medal" id="f-medal" aria-hidden="true"></div>
+  <div class="grade-circle" id="f-grade"></div>
+  <div class="final-name" id="f-name"></div>
+  <div class="final-msg" id="f-msg"></div>
+  <div class="bd" id="f-bd"></div>
+  <div class="wrong-section" id="f-wrong" style="display:none">
+    <div class="ws-title">📝 Разбор ошибок</div>
+    <div id="f-wrongs"></div>
+  </div>
+  <button class="final-replay" onclick="goHome()">Сыграть снова 🔄</button>
+</div>
+
+</div><!-- /app -->
+
+<script>
+// ════════════════════════════════════════
+//  GAME DATA — полностью проверенные вопросы
+// ════════════════════════════════════════
+const ROUNDS = [
+  {
+    num:1, icon:"🔤", title:"Hot Vocabulary",
+    desc:"Лексика 9 класса — экология, технологии, общество. Проверь свой словарный запас!",
+    rules:["Выбери правильный перевод или значение слова",
+           "Каждый верный ответ даёт +2 очка",
+           "3 правильных подряд — бонус +1 к каждому 🔥",
+           "В режиме Classic у тебя 3 жизни"],
+    pts:2, typeMode:"vocab",
+    qs:[
+      { tag:"ENVIRONMENT", pts:2,
+        q:"What does 'deforestation' mean?",
+        opts:["Вырубка лесов","Загрязнение воды","Таяние льдов","Землетрясение"],
+        ans:0, hint:"💡 De- (уничтожение) + forest (лес)",
+        expl:"Deforestation = вырубка / уничтожение лесов. Один из главных факторов изменения климата.",
+        typeLabel:"Переведи слово на русский язык:",
+        typePlaceholder:"например: загрязнение воды",
+        typeAns:["вырубка лесов","вырубка","обезлесение"]
+      },
+      { tag:"SOCIETY", pts:2,
+        q:"Choose the correct meaning of 'volunteer':",
+        opts:["Доброволец","Военный","Политик","Учёный"],
+        ans:0, hint:"💡 Слово происходит от латинского 'voluntas' — воля",
+        expl:"Volunteer — человек, работающий добровольно, без оплаты, для общественного блага.",
+        typeLabel:"Переведи слово на русский язык:",
+        typePlaceholder:"введи перевод...",
+        typeAns:["доброволец","волонтёр","волонтер"]
+      },
+      { tag:"TECHNOLOGY", pts:2,
+        q:"'Artificial intelligence' is best translated as:",
+        opts:["Искусственный интеллект","Виртуальная реальность","Машинное обучение","Облачные технологии"],
+        ans:0, hint:"💡 Artificial = искусственный, intelligence = разум / интеллект",
+        expl:"Artificial Intelligence (AI) — искусственный интеллект. Технология, имитирующая мышление человека.",
+        typeLabel:"Переведи словосочетание на русский:",
+        typePlaceholder:"введи перевод...",
+        typeAns:["искусственный интеллект","ии","ai","искусственный интеллект"]
+      },
+      { tag:"MEDIA", pts:2,
+        q:"A 'social network' is:",
+        opts:["Платформа для онлайн-общения","Телевизионный канал","Печатная газета","Радиостанция"],
+        ans:0, hint:"💡 Social = общественный / социальный, network = сеть",
+        expl:"Social network — онлайн-платформа для общения и обмена контентом (VK, Instagram, TikTok).",
+        typeLabel:"Что означает это понятие? (напиши по-русски)",
+        typePlaceholder:"введи ответ...",
+        typeAns:["платформа","социальная сеть","соцсеть","онлайн общение","сеть общения"]
+      },
+      { tag:"GLOBAL ISSUES", pts:2,
+        q:"What does 'poverty' mean?",
+        opts:["Бедность","Преступность","Безработица","Война"],
+        ans:0, hint:"💡 Это одна из главных глобальных проблем человечества",
+        expl:"Poverty = бедность. Состояние, когда у людей не хватает средств для нормальной жизни.",
+        typeLabel:"Переведи слово на русский язык:",
+        typePlaceholder:"введи перевод...",
+        typeAns:["бедность","нищета"]
+      },
+      { tag:"ENVIRONMENT", pts:2,
+        q:"A 'renewable energy source' is one that:",
+        opts:["Не иссякает — солнце, ветер, вода","Требует добычи нефти","Выделяет много CO₂","Истощается через 50 лет"],
+        ans:0, hint:"💡 Renewable = возобновляемый. Что нельзя «израсходовать»?",
+        expl:"Renewable energy (возобновляемая энергия) — солнечная, ветровая, гидроэнергия. Не кончается!",
+        typeLabel:"Как переводится 'renewable'?",
+        typePlaceholder:"введи перевод...",
+        typeAns:["возобновляемый","возобновляемая","неисчерпаемый","неисчерпаемая"]
+      }
+    ]
+  },
+  {
+    num:2, icon:"⚙️", title:"Grammar Duel",
+    desc:"Present Perfect, Passive Voice, Conditionals II, Reported Speech — самые важные темы 9 класса!",
+    rules:["Выбери грамматически верный вариант",
+           "Обрати внимание на сигнальные слова",
+           "В режиме Type It — введи пропущенную форму",
+           "Каждый верный ответ: +2 очка"],
+    pts:2, typeMode:"grammar",
+    qs:[
+      { tag:"PRESENT PERFECT", pts:2,
+        q:"She _____ this film three times already.",
+        opts:["has seen","saw","sees","had seen"],
+        ans:0, hint:"💡 'Already' — сигнальное слово Present Perfect",
+        expl:"Present Perfect: has/have + V3 (3-я форма глагола). 'Already' и 'three times' — маркеры этого времени.",
+        typeLabel:"Введи пропущенную форму глагола:",
+        typePlaceholder:"has/have + V3...",
+        typeAns:["has seen"]
+      },
+      { tag:"PASSIVE VOICE", pts:2,
+        q:"The letter _____ yesterday.",
+        opts:["was sent","sent","has sent","is sent"],
+        ans:0, hint:"💡 'Yesterday' указывает на прошедшее время. Кто совершил действие — неизвестно",
+        expl:"Past Simple Passive: was/were + V3. Подлежащее — получатель действия (letter = письмо). Yesterday → Past.",
+        typeLabel:"Введи пропущенную форму (Passive Voice):",
+        typePlaceholder:"was/were + V3...",
+        typeAns:["was sent"]
+      },
+      { tag:"CONDITIONAL II", pts:2,
+        q:"If I _____ rich, I would travel the world.",
+        opts:["were","am","will be","had been"],
+        ans:0, hint:"💡 Нереальное условие в настоящем → Conditional II: If + Past Simple",
+        expl:"Conditional II (нереальное условие): If + Past Simple (were для всех лиц), would + Infinitive. 'I wish I were...'",
+        typeLabel:"Введи правильную форму глагола 'to be':",
+        typePlaceholder:"введи форму...",
+        typeAns:["were"]
+      },
+      { tag:"REPORTED SPEECH", pts:2,
+        q:'He said he _____ football the day before.',
+        opts:["had played","has played","played","plays"],
+        ans:0, hint:"💡 'The day before' = накануне. При Reported Speech времена смещаются назад",
+        expl:"Reported Speech: смещение времени назад. Played (Past Simple) → had played (Past Perfect).",
+        typeLabel:"Введи правильную форму глагола (Reported Speech):",
+        typePlaceholder:"had/have + V3...",
+        typeAns:["had played"]
+      },
+      { tag:"ARTICLES", pts:2,
+        q:"She wants to be _____ engineer.",
+        opts:["an","a","the","–"],
+        ans:0, hint:"💡 Перед словами, начинающимися с ГЛАСНОГО звука, используй 'an'",
+        expl:"'An' используется перед словами на гласный звук: an engineer [ˈendʒɪˌnɪr] — звук [e]. Не буква, а звук!",
+        typeLabel:"Введи правильный артикль (a / an / the / –):",
+        typePlaceholder:"a, an, the или –",
+        typeAns:["an"]
+      },
+      { tag:"MODAL VERBS", pts:2,
+        q:"You _____ smoke here — it's forbidden.",
+        opts:["mustn't","don't have to","needn't","couldn't"],
+        ans:0, hint:"💡 'Forbidden' = запрещено. Mustn't ≠ don't have to!",
+        expl:"Mustn't = нельзя (категорический запрет). Don't have to = не обязательно (нет запрета, просто необязательно).",
+        typeLabel:"Введи правильный модальный глагол:",
+        typePlaceholder:"must/mustn't/can...",
+        typeAns:["mustn't","must not","mustnt"]
+      }
+    ]
+  },
+  {
+    num:3, icon:"💬", title:"Idiom Blitz",
+    desc:"Идиомы — визитная карточка настоящего знатока английского. Угадай, что они означают!",
+    rules:["Прочитай идиому и выбери её значение",
+           "В режиме Type It — напиши ключевое слово значения",
+           "Каждый верный ответ: +3 очка 🔥",
+           "Подсказки помогут в нужный момент!"],
+    pts:3, typeMode:"idiom",
+    qs:[
+      { tag:"FEELINGS", pts:3,
+        q:"What does 'to be over the moon' mean?",
+        opts:["Быть очень счастливым","Устать и хотеть спать","Злиться на кого-то","Скучать по дому"],
+        ans:0, hint:"💡 Представь, что тебя переполняет радость — ты буквально летишь!",
+        expl:"Over the moon = на седьмом небе от счастья. Используется после хороших новостей или победы.",
+        typeLabel:"Напиши значение идиомы по-русски (1–2 слова):",
+        typePlaceholder:"например: грустить",
+        typeAns:["счастливым","счастлив","радоваться","очень рад","счастье","радость","очень счастливым"]
+      },
+      { tag:"EFFICIENCY", pts:3,
+        q:"'To kill two birds with one stone' means:",
+        opts:["Решить два дела одним действием","Причинить вред двум людям","Потратить время впустую","Совершить две ошибки"],
+        ans:0, hint:"💡 По-русски есть аналог: «убить двух зайцев одним выстрелом»",
+        expl:"Kill two birds with one stone = одним действием достигнуть двух целей. Русский эквивалент: убить двух зайцев.",
+        typeLabel:"Напиши русский эквивалент (ключевые слова):",
+        typePlaceholder:"убить двух...",
+        typeAns:["два дела","двух зайцев","два зайца","два результата","одновременно"]
+      },
+      { tag:"SECRECY", pts:3,
+        q:"If someone 'spills the beans', they:",
+        opts:["Раскрывают секрет","Готовят ужин","Хранят молчание","Уходят без слов"],
+        ans:0, hint:"💡 Представь, что случайно рассыпал фасоль — уже не собрать обратно",
+        expl:"Spill the beans = проболтаться, раскрыть секрет. Когда информация «рассыпалась» — её не собрать обратно.",
+        typeLabel:"Что значит эта идиома? (напиши по-русски):",
+        typePlaceholder:"введи значение...",
+        typeAns:["секрет","проболтаться","раскрыть секрет","выдать секрет","болтать","рассказать секрет"]
+      },
+      { tag:"MONEY", pts:3,
+        q:"'To cost an arm and a leg' means:",
+        opts:["Стоить очень дорого","Быть совершенно бесплатным","Стоить разумную цену","Выгодно торговаться"],
+        ans:0, hint:"💡 Если что-то стоит руку и ногу — это, наверное, очень дорого!",
+        expl:"Cost an arm and a leg = стоить безумно дорого, влететь в копеечку. Русский аналог: «влетело в копеечку».",
+        typeLabel:"Напиши значение идиомы (1–2 слова):",
+        typePlaceholder:"например: бесплатно",
+        typeAns:["дорого","очень дорого","дорогой","дорогостоящий","дорогостоящий"]
+      },
+      { tag:"COMMUNICATION", pts:3,
+        q:"'To beat around the bush' means:",
+        opts:["Говорить уклончиво, избегать сути","Громко кричать","Хранить полное молчание","Постоянно перебивать"],
+        ans:0, hint:"💡 Ходить вокруг кустов, не заходя внутрь — не говорить прямо",
+        expl:"Beat around the bush = ходить вокруг да около, говорить уклончиво. Русский аналог полностью совпадает!",
+        typeLabel:"Что значит эта идиома? (ключевые слова):",
+        typePlaceholder:"введи значение...",
+        typeAns:["уклончиво","вокруг да около","не прямо","уходить от темы","избегать","уклоняться"]
+      },
+      { tag:"FREQUENCY", pts:3,
+        q:"'Once in a blue moon' happens:",
+        opts:["Крайне редко — почти никогда","Каждый день без исключений","Постоянно и регулярно","Абсолютно никогда"],
+        ans:0, hint:"💡 Blue moon — редкое астрономическое явление (вторая полная луна в месяце)",
+        expl:"Once in a blue moon = очень редко. Blue moon бывает раз в 2–3 года — отсюда значение редкости.",
+        typeLabel:"Как часто это происходит? (напиши по-русски):",
+        typePlaceholder:"например: каждый день",
+        typeAns:["редко","очень редко","крайне редко","почти никогда","раз в год"]
+      }
+    ]
+  },
+  {
+    num:4, icon:"🌍", title:"Translation Sprint",
+    desc:"ФИНАЛ! Переводи с русского на английский. Очки удвоены — всё решится здесь!",
+    rules:["Найди наиболее грамматически верный перевод",
+           "Обращай внимание на артикли и формы глаголов",
+           "Каждый верный ответ: +4 очка 🔥🔥",
+           "Финальный рывок — обгон ещё возможен!"],
+    pts:4, typeMode:"translation",
+    qs:[
+      { tag:"TRANSLATION · ENVIRONMENT", pts:4,
+        q:"«Охрана окружающей среды — наша обязанность»",
+        opts:["Environmental protection is our responsibility",
+              "Environment protection is our duty",
+              "The nature guard is our job",
+              "Ecology protection is obligatory"],
+        ans:0, hint:"💡 Environmental (прилагательное от environment), responsibility (обязанность/ответственность)",
+        expl:"Правильно: Environmental (прил.) protection is our responsibility. 'Duty' тоже допустимо, но 'guard' — неверно.",
+        typeLabel:"Введи ключевое слово из правильного перевода (по-английски):",
+        typePlaceholder:"environmental / responsibility...",
+        typeAns:["environmental","responsibility","environmental protection"]
+      },
+      { tag:"TRANSLATION · TECHNOLOGY", pts:4,
+        q:"«Технологии меняют нашу жизнь с каждым днём»",
+        opts:["Technology is changing our lives every day",
+              "Technologies change our lifes every days",
+              "The technology changes every day our life",
+              "Technologies are changed our life daily"],
+        ans:0, hint:"💡 Technology — неисчисляемое, lives — мн.ч. от life. Процесс сейчас → Present Continuous",
+        expl:"Technology (без -ies и без the), is changing (процесс), our lives (мн.ч. от life), every day (два слова).",
+        typeLabel:"Введи правильную форму глагола (Present Continuous):",
+        typePlaceholder:"is/are + V-ing...",
+        typeAns:["is changing","technology is changing"]
+      },
+      { tag:"TRANSLATION · OPINION", pts:4,
+        q:"«На мой взгляд, молодёжь должна читать больше»",
+        opts:["In my opinion, young people should read more",
+              "On my view, youth must read more books",
+              "I think that young people ought to reads more",
+              "By my opinion, young must reading more"],
+        ans:0, hint:"💡 In my opinion (не 'on' / 'by'!), should (совет), young people (нейтральнее, чем youth)",
+        expl:"In my opinion — стандартная фраза. Should + V (без -s). Young people — более нейтральный вариант чем youth.",
+        typeLabel:"Как правильно начать фразу «На мой взгляд»?",
+        typePlaceholder:"in/on/by my...",
+        typeAns:["in my opinion","in my view","i think"]
+      },
+      { tag:"TRANSLATION · ENVIRONMENT", pts:4,
+        q:"«Глобальное потепление угрожает биоразнообразию планеты»",
+        opts:["Global warming threatens the planet's biodiversity",
+              "Global warming is a threat to planet biodiversity",
+              "The warming of globe threatens biodiversity",
+              "World warming threat the planet diversity"],
+        ans:0, hint:"💡 Global warming (устойчивое выражение), threatens (3-е лицо ед.ч.)",
+        expl:"Global warming threatens (Present Simple, 3-е лицо) biodiversity. 'The planet's biodiversity' — с притяжательным падежом.",
+        typeLabel:"Введи правильную форму глагола 'to threaten':",
+        typePlaceholder:"threaten / threatens...",
+        typeAns:["threatens","global warming threatens"]
+      },
+      { tag:"TRANSLATION · DAILY LIFE", pts:4,
+        q:"«Я привык рано вставать по утрам»",
+        opts:["I am used to getting up early in the morning",
+              "I am use to get up early mornings",
+              "I used to get up early in mornings",
+              "I am used to get up early morning"],
+        ans:0, hint:"💡 Be used to + Ving = привык (сейчас). Used to + V = раньше делал (уже нет)",
+        expl:"Be used to + Gerund (Ving): 'I am used to getting up'. Не путать с 'used to + V' (раньше делал, сейчас нет).",
+        typeLabel:"Введи правильную конструкцию после 'I am':",
+        typePlaceholder:"used to getting / used to get...",
+        typeAns:["used to getting","used to getting up","am used to getting","am used to getting up"]
+      },
+      { tag:"TRANSLATION · SOCIETY", pts:4,
+        q:"«Волонтёрство помогает людям стать ответственнее»",
+        opts:["Volunteering helps people become more responsible",
+              "Volunteer helps peoples to become responsible more",
+              "Volunteering helps people to be more responsibly",
+              "The volunteering make people responsible"],
+        ans:0, hint:"💡 Volunteering (герундий как подлежащее), helps + V без to, more responsible (прилагательное!)",
+        expl:"Volunteering (герундий) = подлежащее. Helps people + V (без to). More responsible (прилагательное, не наречие).",
+        typeLabel:"Введи правильную форму слова 'volunteer' как подлежащее:",
+        typePlaceholder:"volunteer / volunteering...",
+        typeAns:["volunteering","volunteering helps"]
+      }
+    ]
+  }
+];
+
+// ════════════════════════════════════════
+//  GLOBAL STATE
+// ════════════════════════════════════════
+let G = {};
+let MODE = 'classic';
+
+// ────────────────────────────────────────
+//  UI HELPERS
+// ────────────────────────────────────────
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active');
+    s.style.display='none';
+  });
+  const el=document.getElementById(id);
+  el.style.display='flex';
+  requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ el.classList.add('active'); }); });
+  el.scrollTop=0;
+}
+
+function selMode(m){
+  MODE=m;
+  ['classic','speed','type','exam'].forEach(id=>{
+    document.getElementById('mc-'+id).classList.toggle('sel',id===m);
+  });
+}
+
+// Confetti / particles on correct answer
+function spawnParticles(x,y){
+  const emojis=['⭐','✨','🎉','💫','🌟'];
+  for(let i=0;i<6;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    const angle=(Math.random()*360)*Math.PI/180;
+    const dist=60+Math.random()*80;
+    p.style.setProperty('--tx',(Math.cos(angle)*dist)+'px');
+    p.style.setProperty('--ty',(Math.sin(angle)*dist-40)+'px');
+    p.style.left=(x-12)+'px';
+    p.style.top=(y-12)+'px';
+    p.style.animationDelay=(Math.random()*0.15)+'s';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1000);
+  }
+}
+
+// Normalize string for type comparison
+function norm(s){
+  return (s||'').toLowerCase().trim()
+    .replace(/['']/g,"'")
+    .replace(/ё/g,'е')
+    .replace(/\s+/g,' ');
+}
+
+// ────────────────────────────────────────
+//  START GAME
+// ────────────────────────────────────────
+function startGame(){
+  const nm=document.getElementById('pname').value.trim()||'Игрок';
+  G={
+    name:nm, mode:MODE,
+    score:0, lives:3,
+    round:0, qi:0,
+    streak:0, maxStreak:0,
+    wrong:[],
+    correct:0, total:0,
+    roundScores:[0,0,0,0],
+    roundCorrect:[0,0,0,0],
+    roundTotal:[0,0,0,0],
+    timerId:null, answered:false
+  };
+  showIntro();
+}
+
+// ────────────────────────────────────────
+//  ROUND INTRO
+// ────────────────────────────────────────
+function showIntro(){
+  clearTimer();
+  const r=ROUNDS[G.round];
+  document.getElementById('ri-chip').textContent=`РАУНД ${r.num} / ${ROUNDS.length}`;
+  document.getElementById('ri-icon').textContent=r.icon;
+  document.getElementById('ri-title').textContent=r.title;
+  document.getElementById('ri-desc').textContent=r.desc;
+  const rb=document.getElementById('ri-rules');
+  rb.innerHTML='';
+  r.rules.forEach(rule=>{
+    const d=document.createElement('div');
+    d.className='rule';d.textContent=rule;rb.appendChild(d);
+  });
+  show('s-intro');
+}
+
+function startRound(){ G.qi=0; renderQ(); }
+
+// ────────────────────────────────────────
+//  RENDER QUESTION
+// ────────────────────────────────────────
+function renderQ(){
+  clearTimer();
+  G.answered=false;
+
+  const r=ROUNDS[G.round];
+  const q=r.qs[G.qi];
+  const total=r.qs.length;
+
+  // HUD
+  document.getElementById('h-round').textContent=`${r.icon} ${r.title}`;
+  document.getElementById('h-score').textContent=G.score;
+  renderLives();
+
+  // Progress
+  const pct=Math.round((G.qi/total)*100);
+  document.getElementById('p-cur').textContent=`Вопрос ${G.qi+1} из ${total}`;
+  document.getElementById('p-tot').textContent=`Раунд ${r.num}/${ROUNDS.length}`;
+  document.getElementById('p-fill').style.width=pct+'%';
+
+  // Streak badge
+  const sb=document.getElementById('streak-bar');
+  if(G.streak>=3){
+    sb.textContent=`🔥 Серия: ${G.streak} правильных подряд! Бонус +1 к очкам`;
+    sb.style.display='block';
+  } else { sb.style.display='none'; }
+
+  // Question card
+  const qcard=document.getElementById('qcard');
+  qcard.className='qcard';
+  document.getElementById('q-tag').textContent=q.tag;
+  document.getElementById('q-pts').textContent=`+${q.pts}${G.streak>=3?' (+1 бонус)':''} очков`;
+  document.getElementById('q-text').textContent=q.q;
+
+  const hint=document.getElementById('q-hint');
+  if(q.hint && G.mode!=='exam'){ hint.textContent=q.hint; hint.style.display='block'; }
+  else { hint.style.display='none'; }
+
+  // Feedback & next btn
+  const fb=document.getElementById('fb');
+  fb.style.display='none'; fb.className='feedback';
+  const nxt=document.getElementById('nxt');
+  nxt.style.display='none';
+
+  // Timer
+  const tw=document.getElementById('t-wrap');
+  if(G.mode==='exam'){ tw.style.display='none'; }
+  else {
+    tw.style.display='flex';
+    const secs=G.mode==='speed'?10:15;
+    startTimer(secs);
+  }
+
+  // Options or type
+  const og=document.getElementById('opts');
+  const ts=document.getElementById('type-sec');
+  og.innerHTML='';
+
+  if(G.mode==='type'){
+    og.style.display='none'; ts.style.display='block';
+    document.getElementById('type-lbl').textContent=q.typeLabel||'Введи ответ:';
+    const ti=document.getElementById('type-in');
+    ti.value=''; ti.className='type-input'; ti.disabled=false;
+    ti.placeholder=q.typePlaceholder||'введи ответ...';
+    setTimeout(()=>ti.focus(),400);
+  } else {
+    ts.style.display='none'; og.style.display='flex';
+    const letters=['A','B','C','D'];
+    q.opts.forEach((opt,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';
+      b.innerHTML=`<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+      b.onclick=(e)=>handleAnswer(i,e);
+      og.appendChild(b);
+    });
+  }
+
+  show('s-q');
+}
+
+function renderLives(){
+  const lb=document.getElementById('h-lives');
+  lb.innerHTML='';
+  if(G.mode==='classic'){
+    for(let i=0;i<3;i++){
+      const h=document.createElement('div');
+      h.className='lheart'+(i>=G.lives?' dead':'');
+      h.textContent='❤️'; lb.appendChild(h);
+    }
+  }
+}
+
+// ────────────────────────────────────────
+//  TIMER
+// ────────────────────────────────────────
+let timerMax=15, timerLeft=15;
+
+function startTimer(secs){
+  timerMax=secs; timerLeft=secs;
+  const fill=document.getElementById('t-fill');
+  const num=document.getElementById('t-num');
+  fill.style.transition='none';
+  fill.style.width='100%';
+  fill.style.background='var(--green)';
+  num.style.color='var(--text)';
+  num.textContent=secs;
+
+  requestAnimationFrame(()=>{
+    fill.style.transition='width 1s linear,background 0.4s';
+    fill.style.width=((timerLeft-1)/timerMax*100)+'%';
+  });
+
+  G.timerId=setInterval(()=>{
+    timerLeft--;
+    const pct=(timerLeft/timerMax)*100;
+    num.textContent=timerLeft;
+    fill.style.width=pct+'%';
+    if(pct<=40&&pct>20){ fill.style.background='var(--gold)'; num.style.color='var(--gold)'; }
+    else if(pct<=20){ fill.style.background='var(--red)'; num.style.color='var(--red)'; }
+    if(timerLeft<=0){ clearTimer(); if(!G.answered) timeOut(); }
+  },1000);
+}
+
+function clearTimer(){
+  if(G.timerId){ clearInterval(G.timerId); G.timerId=null; }
+}
+
+function timeOut(){
+  G.answered=true;
+  const r=ROUNDS[G.round]; const q=r.qs[G.qi];
+  // Show correct answer
+  const btns=document.getElementById('opts').querySelectorAll('.opt');
+  btns.forEach((b,i)=>{ b.disabled=true; if(i===q.ans) b.classList.add('correct'); });
+  // Penalty
+  G.streak=0;
+  if(G.mode==='classic'){ G.lives=Math.max(0,G.lives-1); renderLives(); }
+  G.total++; G.roundTotal[G.round]++;
+  document.getElementById('qcard').classList.add('shake');
+  showFeedback(false,'⏰ Время вышло!',q.expl,true);
+  prepareNext();
+}
+
+// ────────────────────────────────────────
+//  ANSWER HANDLERS
+// ────────────────────────────────────────
+function handleAnswer(idx, evt){
+  if(G.answered) return;
+  G.answered=true; clearTimer();
+
+  const r=ROUNDS[G.round]; const q=r.qs[G.qi];
+  const btns=document.getElementById('opts').querySelectorAll('.opt');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.ans) b.classList.add('correct');
+    else if(i===idx&&idx!==q.ans) b.classList.add('wrong');
+  });
+
+  const isCorrect=(idx===q.ans);
+  processResult(isCorrect, q.opts[idx], q.opts[q.ans], q, evt);
+}
+
+function submitType(){
+  if(G.answered) return;
+  const val=document.getElementById('type-in').value;
+  if(!norm(val)) return;
+  G.answered=true; clearTimer();
+
+  const r=ROUNDS[G.round]; const q=r.qs[G.qi];
+  const userNorm=norm(val);
+  const isCorrect=q.typeAns.some(a=>norm(a)===userNorm || userNorm.includes(norm(a)) || norm(a).includes(userNorm));
+
+  const ti=document.getElementById('type-in');
+  ti.disabled=true;
+  ti.className='type-input '+(isCorrect?'correct':'wrong');
+
+  processResult(isCorrect, val, q.typeAns[0], q, null);
+}
+
+function processResult(isCorrect, chosen, correct, q, evt){
+  G.total++; G.roundTotal[G.round]++;
+
+  if(isCorrect){
+    let pts=q.pts+(G.streak>=3?1:0);
+    G.score+=pts; G.correct++; G.streak++; G.roundScores[G.round]+=pts; G.roundCorrect[G.round]++;
+    if(G.streak>G.maxStreak) G.maxStreak=G.streak;
+    document.getElementById('h-score').textContent=G.score;
+    document.getElementById('qcard').classList.add('flash-correct');
+    if(evt){ const r=evt.target.getBoundingClientRect(); spawnParticles(r.left+r.width/2,r.top); }
+    showFeedback(true,`✅ Правильно! +${pts} очко${pts>1?'к':'в'}${G.streak>1?' 🔥':''}`,q.expl,false);
+  } else {
+    G.wrong.push({q:q.q, yours:chosen, right:correct});
+    G.streak=0;
+    if(G.mode==='classic'){ G.lives=Math.max(0,G.lives-1); renderLives(); }
+    document.getElementById('qcard').classList.add('shake');
+    showFeedback(false,`❌ Неверно. Правильный ответ: "${correct}"`,q.expl,false);
+  }
+  prepareNext();
+}
+
+function showFeedback(good, msg, expl, isTimeout){
+  const fb=document.getElementById('fb');
+  const cls=isTimeout?'neutral':(good?'good':'bad');
+  fb.className='feedback '+cls;
+  fb.innerHTML=msg+(expl?`<div class="expl">💡 ${expl}</div>`:'');
+  fb.style.display='block';
+}
+
+function prepareNext(){
+  const nxt=document.getElementById('nxt');
+  const r=ROUNDS[G.round]; const q=r.qs[G.qi];
+  const isLast=G.qi===r.qs.length-1;
+  const isLastRound=G.round===ROUNDS.length-1;
+
+  if(isLast && isLastRound) nxt.textContent='Посмотреть результат 🏆';
+  else if(isLast) nxt.textContent=`Раунд ${G.round+2}: ${ROUNDS[G.round+1].title} →`;
+  else nxt.textContent='Следующий вопрос →';
+  nxt.style.display='block';
+
+  // Game over in Classic
+  if(G.mode==='classic' && G.lives<=0){
+    nxt.textContent='Посмотреть результат →';
+  }
+}
+
+function nextQ(){
+  // Game over
+  if(G.mode==='classic' && G.lives<=0){ showFinal(); return; }
+
+  G.qi++;
+  const r=ROUNDS[G.round];
+  if(G.qi>=r.qs.length){
+    G.round++;
+    if(G.round>=ROUNDS.length){ showFinal(); }
+    else { showMilestone(); }
+  } else {
+    renderQ();
+  }
+}
+
+// ────────────────────────────────────────
+//  MILESTONE
+// ────────────────────────────────────────
+const MS_ICONS=['🎉','⚙️','💡','🚀'];
+const MS_MSGS=[
+  'Отличный старт! Лексика покорена — двигаемся к грамматике!',
+  'Грамматика пройдена! Теперь — мир идиом. Готовься удивиться!',
+  'Идиомы в кармане! Финальный раунд ждёт. Всё ещё можно изменить!',
+  ''
+];
+
+function showMilestone(){
+  clearTimer();
+  const acc=G.total>0?Math.round((G.correct/G.total)*100):0;
+  document.getElementById('ms-ico').textContent=MS_ICONS[G.round-1]||'🎊';
+  document.getElementById('ms-title').textContent=`Раунд ${G.round} пройден!`;
+  document.getElementById('ms-sub').textContent=MS_MSGS[G.round-1]||'';
+  document.getElementById('ms-score').textContent=G.score;
+  document.getElementById('ms-acc').textContent=acc+'%';
+  document.getElementById('ms-str').textContent=G.maxStreak;
+  const btn=document.getElementById('ms-btn');
+  btn.textContent=G.round<ROUNDS.length
+    ? `${ROUNDS[G.round].icon} Раунд ${G.round+1}: ${ROUNDS[G.round].title} →`
+    : '🏆 Показать итоги →';
+  show('s-ms');
+}
+
+function continueGame(){
+  if(G.round>=ROUNDS.length) showFinal();
+  else showIntro();
+}
+
+// ────────────────────────────────────────
+//  FINAL SCREEN
+// ────────────────────────────────────────
+function showFinal(){
+  clearTimer();
+  const maxPts=ROUNDS.reduce((a,r)=>a+r.qs.reduce((b,q)=>b+q.pts,0),0);
+  const pct=maxPts>0?Math.round((G.score/maxPts)*100):0;
+  const acc=G.total>0?Math.round((G.correct/G.total)*100):0;
+
+  let grade,gcls,medal,msg;
+  if(pct>=85){grade='A';gcls='gA';medal='🏆';msg='Великолепно! Ты настоящий знаток английского! Отличная оценка гарантирована! 🌟';}
+  else if(pct>=70){grade='B';gcls='gB';medal='🥈';msg='Отличная работа! Немного практики — и ты покоришь вершину. Так держать! 💪';}
+  else if(pct>=50){grade='C';gcls='gC';medal='🥉';msg='Хороший результат! Повтори сложные темы и сыграй снова — получится лучше! 📚';}
+  else{grade='D';gcls='gD';medal='📖';msg='Не сдавайся! Повтори материал, сыграй снова — и ты обязательно справишься! 💫';}
+
+  document.getElementById('f-medal').textContent=medal;
+  const gc=document.getElementById('f-grade');
+  gc.textContent=grade; gc.className='grade-circle '+gcls;
+  document.getElementById('f-name').textContent=G.name;
+  document.getElementById('f-msg').textContent=msg;
+
+  // Breakdown
+  let bd='';
+  bd+=`<div class="bd-row"><span>Правильных ответов</span><span class="bv">${G.correct} / ${G.total}</span></div>`;
+  bd+=`<div class="bd-row"><span>Точность</span><span class="bv">${acc}%</span></div>`;
+  bd+=`<div class="bd-row"><span>Лучшая серия</span><span class="bv">🔥 ${G.maxStreak}</span></div>`;
+  ROUNDS.forEach((r,i)=>{
+    const rAcc=G.roundTotal[i]>0?Math.round((G.roundCorrect[i]/G.roundTotal[i])*100):0;
+    bd+=`<div class="bd-row"><span>${r.icon} ${r.title}</span><span class="bv">${G.roundScores[i]} очков (${rAcc}%)</span></div>`;
+  });
+  bd+=`<div class="bd-row"><span>ИТОГО</span><span class="bv">${G.score} / ${maxPts} (${pct}%)</span></div>`;
+  document.getElementById('f-bd').innerHTML=bd;
+
+  // Wrong answers
+  if(G.wrong.length>0){
+    document.getElementById('f-wrong').style.display='block';
+    const wr=document.getElementById('f-wrongs');
+    wr.innerHTML='';
+    G.wrong.forEach(w=>{
+      wr.innerHTML+=`<div class="wi">
+        <div class="wi-q">❓ ${w.q}</div>
+        <div class="wi-y">✗ Твой ответ: ${w.yours}</div>
+        <div class="wi-r">✓ Правильно: ${w.right}</div>
+      </div>`;
+    });
+  } else {
+    document.getElementById('f-wrong').style.display='none';
+  }
+  show('s-final');
+}
+
+function goHome(){
+  clearTimer();
+  // Reset wrong section
+  document.getElementById('f-wrong').style.display='none';
+  show('s-home');
+}
+
+// ────────────────────────────────────────
+//  Type mode: Enter key support
+// ────────────────────────────────────────
+document.getElementById('type-in').addEventListener('keydown',e=>{
+  if(e.key==='Enter') submitType();
+});
+
+// Prevent iOS scroll bounce
+document.addEventListener('touchmove',e=>{
+  if(!e.target.closest('.screen'))e.preventDefault();
+},{passive:false});
+</script>
+</body>
+</html>
